@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Davetams Electrical Global - Professional electrical services, generators, air conditioners, refrigeration systems and industrial solutions in Nigeria.">
+<title>Davetams Electrical Global</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#081f14;color:#fff;}
+
+nav{
+position:fixed;top:0;width:100%;z-index:999;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(10px);
+display:flex;justify-content:space-between;
+align-items:center;padding:12px 20px;
+}
+nav h2{color:#ff7a00;}
+nav a{color:#fff;margin:0 8px;text-decoration:none;font-size:13px;}
+nav a:hover{color:#ff7a00;}
+
+header{
+height:90vh;
+background:url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1600&q=80') center/cover;
+position:relative;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+header::after{
+content:'';position:absolute;inset:0;background:rgba(0,0,0,0.6);
+}
+.hero{position:relative;z-index:1;}
+.hero h1{font-size:3rem;color:#ff7a00;}
+.hero p{margin-top:10px;}
+
+.section{padding:70px 20px;text-align:center;}
+.section h2{color:#ff7a00;margin-bottom:20px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;}
+.card{background:#124b2c;padding:15px;border-radius:10px;transition:.3s;}
+.card:hover{transform:translateY(-6px);}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:8px;}
+.card button{width:100%;padding:10px;margin-top:8px;background:#ff7a00;border:none;color:#fff;border-radius:6px;cursor:pointer;}
+
+input,textarea{
+width:100%;padding:10px;margin:5px 0;border:none;border-radius:6px;
+}
+.btn{background:#ff7a00;color:#fff;padding:10px;border:none;border-radius:6px;cursor:pointer;}
+
+.table{width:100%;margin-top:10px;border-collapse:collapse;}
+.table th,.table td{border:1px solid #333;padding:8px;font-size:12px;}
+
+.chat-box{background:#123f28;padding:10px;border-radius:10px;height:200px;overflow:auto;}
+.msg{margin:5px 0;padding:6px;border-radius:6px;background:#0b2e1a;}
+
+canvas{background:#fff;border-radius:10px;margin-top:10px;}
+
+.whatsapp{
+position:fixed;bottom:15px;right:15px;background:#25D366;padding:12px;border-radius:50px;color:#fff;text-decoration:none;
+}
+
+footer{text-align:center;padding:20px;background:#04150c;}
+</style></head>
+<body><nav>
+<h2>Davetams</h2>
+<div>
+<a href="#services">Services</a>
+<a href="#book">Book</a>
+<a href="#admin">Admin</a>
+<a href="#dashboard">Dashboard</a>
+</div>
+</nav><header>
+<div class="hero">
+<h1>Davetams Electrical Global</h1>
+<p>Smart Electrical | Industrial Solutions | Automation</p>
+</div>
+</header><section class="section" id="services">
+<h2>Services</h2>
+<div class="grid">
+<div class="card"><img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952"><button onclick="book('Washing Machine')">Washing Machine</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1581092335397-9c0b0f0c0c0c"><button onclick="book('Generator')">Generator</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1581091870622-1e7b8b0f3f8b"><button onclick="book('Air Conditioner')">AC Service</button></div>
+<div class="card"><img src="https://images.unsplash.com/photo-1581091215367-59ab6c1c1c1c"><button onclick="book('Refrigeration')">Refrigeration</button></div>
+</div>
+</section><section class="section" id="book">
+<h2>Book Service</h2>
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+<input id="service" placeholder="Service">
+<button class="btn" onclick="saveBooking()">Submit Booking</button>
+</section><section class="section">
+<h2>Live Chat AI</h2>
+<div class="chat-box" id="chat"></div>
+<input id="msg" placeholder="Ask something">
+<button class="btn" onclick="sendMsg()">Send</button>
+</section><section class="section" id="dashboard">
+<h2>Analytics Dashboard</h2>
+<canvas id="chart" width="300" height="150"></canvas>
+</section><section class="section" id="admin">
+<h2>Admin Panel</h2>
+<button class="btn" onclick="loadBookings()">Load Bookings</button>
+<table class="table" id="table"></table>
+<button class="btn" onclick="exportCSV()">Export CSV</button>
+</section><footer>© 2026 Davetams Electrical Global</footer><a class="whatsapp" href="https://wa.me/2348032280645">WhatsApp</a>
+
+<script>
+let bookings=JSON.parse(localStorage.getItem('bookings')||'[]');
+
+function saveBooking(){
+let b={name:document.getElementById('name').value,phone:document.getElementById('phone').value,service:document.getElementById('service').value};
+bookings.push(b);
+localStorage.setItem('bookings',JSON.stringify(bookings));
+alert('Booking saved');
+renderChart();
+}
+
+function loadBookings(){
+let t='<tr><th>Name</th><th>Phone</th><th>Service</th></tr>';
+bookings.forEach(b=>t+=`<tr><td>${b.name}</td><td>${b.phone}</td><td>${b.service}</td></tr>`);
+document.getElementById('table').innerHTML=t;
+}
+
+function exportCSV(){
+let csv='Name,Phone,Service\n';
+bookings.forEach(b=>csv+=`${b.name},${b.phone},${b.service}\n`);
+let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+a.download='bookings.csv';a.click();
+}
+
+function sendMsg(){
+let m=document.getElementById('msg').value.toLowerCase();
+let r='We will contact you soon.';
+if(m.includes('price')) r='Prices depend on service type.';
+if(m.includes('hello')) r='Hello! How can Davetams help you?';
+document.getElementById('chat').innerHTML+=`<div class='msg'>You: ${m}</div><div class='msg'>Bot: ${r}</div>`;
+}
+
+function renderChart(){
+let c=document.getElementById('chart');
+let ctx=c.getContext('2d');
+ctx.clearRect(0,0,c.width,c.height);
+ctx.fillStyle='green';
+ctx.fillRect(10,50,bookings.length*20,30);
+ctx.fillStyle='black';
+ctx.fillText('Bookings: '+bookings.length,10,20);
+}
+
+function book(s){
+document.getElementById('service').value=s;
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+renderChart();
+</script></body>
+</html>
